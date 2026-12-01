@@ -11,53 +11,90 @@ Lau gune ditu:
 - **Inspector** (eskuinean), hiru fitxa:
   - *Properties*: testua, CSSa...
   - *Layout*: tamaina, marjinak, GridPaneko errenkada eta zutabea...
-  - *Code*: `fx:id` eta gertaerak (`On Action`...). **Hemen lotzen da FXMLa kontroladorearekin.**
-- **Controller** (ezkerrean, behean): kontroladorearen klasea (`fx:controller`).
+  - *Code*: `fx:id` eta gertaerak (`On Action`...). **Hemen lotzen da FXMLa kontrolatzailearekin.**
+- **Controller** (ezkerrean, behean): kontrolatzailearen klasea (`fx:controller`).
 
-Kontroladorearen eskeletoa sortzen ere laguntzen du: ***View → Show Sample Controller Skeleton***. `fx:id` duten nodo guztien `@FXML` eremuak sortzen ditu. Kopiatuz eta itsatsiz gero, izen-akatsak saihesten dira.
+Kontrolatzailearen eskeletoa sortzen ere laguntzen du: ***View → Show Sample Controller Skeleton***. `fx:id` duten nodo guztien `@FXML` eremuak sortzen ditu. Kopiatuz eta itsatsiz gero, izen-akatsak saihesten dira.
 
-## 2. Edukiontziak (layout-ak)
+Layout-ak eta osagai guztien FXMLa: 1. saioko gidako 6. eta 7. atalak (cheatsheet-ak).
 
-| Edukiontzia | Zertarako |
-|---|---|
-| `BorderPane` | Leihoaren egitura orokorra: bost gune (top, bottom, left, right, center) |
-| `GridPane` | Errenkadak eta zutabeak: formularioak |
-| `HBox` / `VBox` | Osagaiak lerro batean, horizontalean edo bertikalean |
+## 2. Osagaien balioak irakurri eta berrezarri
 
-Xehetasunak: 1. saioko gidako 8. atala.
+Kontrolatzaileak osagaien balioak irakurri behar ditu (adibidez, botoi bat sakatzean) eta, batzuetan, hasierako egoerara itzuli.
 
-## 3. Osagaiak
-
-| Osagaia | Zertarako | Zer du berezia |
+| Osagaia | Balioa irakurri | Hasierako egoerara itzuli |
 |---|---|---|
-| `ComboBox` | Zerrenda bateko aukera bat | Aukerak `initialize()`-n betetzen dira, kodez |
-| `Slider` | Zenbaki bat tarte batean | `min`, `max`, `value` FXMLan; balioaren aldaketa listener batekin |
-| `RadioButton` + `ToggleGroup` | Aukera bakarra hainbatetatik | Talde berean egon behar dute; bestela, biak aukeratu daitezke |
-| `CheckBox` | Bai/ez | `isSelected()` |
+| `TextField` | `oharraField.getText()` | `oharraField.clear()` |
+| `ComboBox<String>` | `tamainaCombo.getValue()` | `tamainaCombo.getSelectionModel().selectFirst()` |
+| `Slider` | `(int) kopuruaSlider.getValue()` | `kopuruaSlider.setValue(1)` |
+| `CheckBox` | `azukreaCheck.isSelected()` | `azukreaCheck.setSelected(false)` |
+| `RadioButton` + `ToggleGroup` | `((RadioButton) esneaTaldea.getSelectedToggle()).getText()` | `esneaTaldea.selectToggle(esneaTaldea.getToggles().get(0))` |
 
-Ezagutzen diren beste guztiak (`Label`, `TextField`, `Button`...) modu berean erabiltzen dira. *Library*-n gehiago daude: `DatePicker`, `Spinner`, `ListView`, `TableView`...
+**RadioButton-en kasua.** `getSelectedToggle()`-k `Toggle` bat itzultzen du, ez `RadioButton` bat. Testua lortzeko, cast bat behar da: `(RadioButton)`. Ez badago aukerarik hautatuta, `null` itzultzen du; horregatik, komeni da bat hautatuta uztea FXMLan (`selected="true"`).
 
-## 4. `initialize()`: zertarako
+**ToggleGroup FXMLan.** Taldea behin sortzen da, eta RadioButton guztiek erabiltzen dute. `ToggleGroup` ez da nodo bat (ez da pantailan ikusten); horregatik sortzen da `<fx:define>` barruan: "sortu objektu hau, baina ez gehitu interfazeari".
 
-FXMLLoader-ek automatikoki deitzen dio, `@FXML` eremu guztiak bete ondoren. **FXMLan idatzi ezin dena** egiteko erabiltzen da. Adibidez, ComboBox bat betetzeko:
+```xml
+<fx:define>
+    <ToggleGroup fx:id="esneaTaldea"/>
+</fx:define>
+<RadioButton text="Esnearekin" toggleGroup="$esneaTaldea" selected="true"/>   <!-- $ = lehendik dagoen taldea -->
+<RadioButton text="Esnerik gabe" toggleGroup="$esneaTaldea"/>
+```
+
+Scene Builderren: RadioButton bakoitzean, *Properties → Toggle Group*, izen bera idatzita. Scene Builderrek beste modu batean idatz dezake (taldea lehen RadioButton-aren barruan, `<toggleGroup>` elementuan); biak baliokideak dira.
+
+Kontrolatzailean: `@FXML private ToggleGroup esneaTaldea;`
+
+## 3. `initialize()`: zertarako?
+
+FXMLLoader-ek automatikoki deitzen dio, `@FXML` eremu guztiak bete ondoren. **Pantaila erakutsi aurretik prestatu behar dena** egiteko erabiltzen da, FXMLan idatzi ezin dena edo kodez egitea errazagoa dena:
 
 ```java
 @FXML
 private void initialize() {
-    generoaCombo.getItems().addAll("Guztiak", "Eleberria", "Poesia");
-    generoaCombo.getSelectionModel().selectFirst();
+    // 1. Zerrendak bete
+    tamainaCombo.getItems().addAll("Txikia", "Ertaina", "Handia");
+    tamainaCombo.getSelectionModel().selectFirst();
+
+    // 2. Hasierako testuak
+    laburpenaLabel.setText("Aukeratu eta sakatu Eskatu.");
+
+    // 3. Hasierako egoera: botoia desgaituta
+    ezeztatuButton.setDisable(true);
+
+    // 4. Listener-ak erregistratu (ikus 4. atala)
+    kopuruaSlider.valueProperty().addListener((obs, zaharra, berria) ->
+            kopuruaLabel.setText(String.valueOf(berria.intValue())));
 }
 ```
 
-**Zergatik ez eraikitzailean:** FXMLLoader-ek lehenik kontroladorea sortzen du (eraikitzailea), eta gero betetzen ditu `@FXML` eremuak. Eraikitzailea exekutatzen denean, `generoaCombo` oraindik `null` da, eta `NullPointerException` bat jaurtiko luke. `initialize()` eremuak bete ondoren exekutatzen da.
+**Zergatik ez eraikitzailean:** FXMLLoader-ek lehenik kontrolatzailea sortzen du (eraikitzailea), eta gero betetzen ditu `@FXML` eremuak. Eraikitzailea exekutatzen denean, `tamainaCombo` oraindik `null` da, eta `NullPointerException` bat jaurtiko luke. `initialize()` eremuak bete ondoren exekutatzen da.
 
-## 5. Gertaerak: bi modu
+## 4. Gertaerak: bi modu
 
 **a) FXMLko atributuak**, osagaiak zerbait *egiten* duenean. Scene Builderren: *Code → On Action*.
 
 ```xml
-<Button text="Bilatu" onAction="#bilatu"/>
-<TextField onAction="#bilatu"/>   <!-- TextField batean: Enter sakatzean -->
+<Button text="Eskatu" onAction="#eskatu"/>
+<TextField fx:id="oharraField" onAction="#eskatu"/>   <!-- TextField batean: Enter sakatzean -->
+<CheckBox fx:id="azukreaCheck" text="Azukrea" onAction="#azukreaAldatu"/>
+```
+
+```java
+@FXML
+private void eskatu() {
+    RadioButton esnea = (RadioButton) esneaTaldea.getSelectedToggle();
+    laburpenaLabel.setText((int) kopuruaSlider.getValue() + " kafe " + tamainaCombo.getValue()
+            + ", " + esnea.getText()
+            + (azukreaCheck.isSelected() ? ", azukrearekin" : ""));
+    ezeztatuButton.setDisable(false);
+}
+
+@FXML
+private void azukreaAldatu() {
+    laburpenaLabel.setText(azukreaCheck.isSelected() ? "Azukrea gehituta" : "Azukrerik gabe");
+}
 ```
 
 Ez daude osagai guztietan:
@@ -69,23 +106,29 @@ Scene Builderren *Code* fitxan ikusten da osagai bakoitzak zein gertaera dituen.
 **b) Listener bat `initialize()`-n**, osagaiaren *balio bat aldatzen* denean. Osagai guztiekin funtzionatzen du, guztiek baitituzte propietateak (`valueProperty()`, `textProperty()`, `selectedProperty()`...). Adibidez, Slider-ak ez du "balioa aldatu da" atributurik:
 
 ```java
-urteaSlider.valueProperty().addListener((obs, zaharra, berria) ->
-        urteaLabel.setText(String.valueOf(berria.intValue())));
+kopuruaSlider.valueProperty().addListener((obs, zaharra, berria) ->
+        kopuruaLabel.setText(String.valueOf(berria.intValue())));
 ```
 
-Oraingoz, errezeta gisa hartzen da: "balio bat aldatzean zerbait egin nahi bada, honela". Aurrerago ikusiko da zergatik funtzionatzen duen.
+Testu-eremu bat idatzi ahala:
 
-## 6. CSSa
+```java
+oharraField.textProperty().addListener((obs, zaharra, berria) ->
+        karaktereakLabel.setText(berria.length() + " karaktere"));
+```
+
+
+## 5. CSSa
 
 Web-eko CSSaren antzekoa da, bi desberdintasunekin: propietateek `-fx-` aurrizkia dute, eta fitxategia FXMLari lotzen zaio:
 
 ```xml
 <stylesheets>
-    <URL value="@estiloa.css"/>   <!-- @ = FXMLarekiko bide erlatiboa -->
+    <URL value="@kafea.css"/>   <!-- @ = FXMLarekiko bide erlatiboa -->
 </stylesheets>
 ```
 
-`estiloa.css` FXMLa dagoen `resources` karpeta berean gordetzen da (`resources/eus/liburutegia/`).
+CSS fitxategia FXMLa dagoen `resources` karpeta berean gordetzen da. Scene Builderren: erro-nodoa hautatu → *Properties → Stylesheets* → `+`.
 
 **Ideia nagusia: kontrolek klase bat dute automatikoki; edukiontziek ez, eta eskuz jarri behar zaie.**
 
@@ -96,15 +139,65 @@ Web-eko CSSan bezala, puntuak (`.`) klasea adierazten du, eta `#` ikurrak id-a.
 | CSSan | FXMLan | Zeri aplikatzen zaio |
 |---|---|---|
 | `.button` | Ezer ez: kontrolaren klase lehenetsia da | Mota horretako kontrol guztiei |
-| `.nagusia` | `styleClass="nagusia"` | Klase hori dutenei. Edukiontzi bati estiloa emateko modu ohikoena |
-| `#mezuaLabel` | `fx:id="mezuaLabel"` | Osagai bakar horri |
+| `.txartela` | `styleClass="txartela"` (Scene Builderren: *Properties → Style Class*) | Klase hori dutenei. Edukiontzi bati estiloa emateko modu ohikoena |
+| `#laburpenaLabel` | `fx:id="laburpenaLabel"` | Osagai bakar horri |
 
 Kasu bereziak:
 - **`.root`**: eszenaren erro-nodoari automatikoki ematen zaio, edozein motatakoa izanda ere.
 - **`:hover`** sasi-klasea: sagua gainean dagoenerako.
 - **Kontuz:** mota bat identifikatzeko puntua behar du, web-eko CSS-an ez bezala. Adibidez, botoi guztiak: CSS: `button`, JavaFX: `.button`.
 
-## 7. Ohiko akatsak
+**Adibidea: `kafea.css`**
+
+```css
+/* Leiho osoa */
+.root {
+    -fx-font-size: 14px;
+    -fx-background-color: #fdf6ec;
+}
+
+/* Botoi guztiak */
+.button {
+    -fx-background-color: #6f4e37;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #4b3326;
+}
+
+/* Klase propioa: styleClass="txartela" duen VBox bat */
+.txartela {
+    -fx-background-color: white;
+    -fx-border-color: #d9c7b3;
+    -fx-padding: 15;
+    -fx-spacing: 10;
+}
+
+/* Id-a: fx:id="laburpenaLabel" */
+#laburpenaLabel {
+    -fx-text-fill: #6f4e37;
+    -fx-font-weight: bold;
+}
+```
+
+Propietate erabilienak:
+
+| Propietatea | Zertarako | Adibidea |
+|---|---|---|
+| `-fx-background-color` | Atzeko kolorea | `#fdf6ec`, `white` |
+| `-fx-text-fill` | Testuaren kolorea (kontroletan) | `white` |
+| `-fx-font-size` | Letra-tamaina | `14px` |
+| `-fx-font-weight` | Letra lodia | `bold` |
+| `-fx-font-style` | Letra etzana | `italic` |
+| `-fx-border-color` | Ertzaren kolorea | `#d9c7b3` |
+| `-fx-background-radius` | Izkina biribilduak | `6` |
+| `-fx-padding` | Barruko marjina | `15` |
+| `-fx-cursor` | Saguaren kurtsorea | `hand` |
+
+## 6. Ohiko akatsak
 
 | Sintoma | Kausa |
 |---|---|
@@ -112,5 +205,7 @@ Kasu bereziak:
 | ComboBox-a hutsik | `initialize()`-k ez du `@FXML`, edo izena gaizki dago, eta ez zaio deitzen |
 | Bi RadioButton-ak aukeratu daitezke | Ez daude `ToggleGroup` berean |
 | `NullPointerException` `getSelectedToggle()` deitzean | Ez dago aukerarik hautatuta: `selected="true"` jarri behar zaio lehenengoari |
+| `ClassCastException` `getSelectedToggle()` deitzean | Cast-a ez dator bat: taldean `RadioButton`-ak daude, ez beste motako osagaiak |
 | CSSa ez da aplikatzen | Fitxategia ez dago FXMLaren karpeta berean, edo `-fx-` aurrizkia falta da |
-| Scene Builderrek ez du kontroladorearen klasea aurkitzen | Normala da: izen osoa eskuz idazten da |
+| Testuaren kolorea ez da aldatzen | Web-eko `color` erabili da: JavaFXn `-fx-text-fill` |
+| Scene Builderrek ez du kontrolatzailearen klasea aurkitzen | Normala da: izen osoa eskuz idazten da |

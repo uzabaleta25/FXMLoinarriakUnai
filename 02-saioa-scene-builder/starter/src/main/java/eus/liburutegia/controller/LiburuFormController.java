@@ -22,7 +22,7 @@ public class LiburuFormController {
     @FXML
     private void gorde() {
         String urtea = urteaField.getText().trim();
-        if (!urtea.matches("\\d{1,4}")) {      // Azkarrentzako zatia
+        if (!urtea.matches("\\d{1,4}")) {
             mezuaLabel.setText("Errorea: urteak zenbakia izan behar du.");
             return;
         }

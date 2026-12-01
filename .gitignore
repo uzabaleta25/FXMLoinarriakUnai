@@ -12,3 +12,6 @@ IRAKASLEAREN-GIDA.md
 target/
 .idea/
 *.iml
+
+# Konexioaren datuak (pasahitza): ez dira igotzen. Bai, ordea, konexioa.properties.adibidea
+konexioa.properties

@@ -1,6 +1,6 @@
 # 1. saioa: bista bat FXMLra eramatea
 
-**Helburua:** Java hutsean eraikitako bista bat FXML bidez idaztea eta kontroladore batekin lotzea.
+**Helburua:** Java hutsean eraikitako bista bat FXML bidez idaztea eta kontrolatzaile batekin lotzea.
 
 ## Urratsak
 
@@ -13,7 +13,7 @@
    - Kendu iruzkina `module-info.java`-ko `opens` lerroari.
 4. **(10')** Aldatu `App` klasea bista FXMLtik kargatzeko (`FXMLLoader`).
 
-**Azkarrentzat:** urtea zenbakia ez bada, erakutsi errore-mezua etiketan.
+**Gehigarria:** urtea zenbakia ez bada, erakutsi errore-mezua etiketan.
 
 ## Akatsen bat agertzen bada
 
