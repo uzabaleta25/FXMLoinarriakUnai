@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="422.0" prefWidth="526.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="422.0" prefWidth="526.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eus.liburutegia.controller.BilaketaController">
    <top>
       <Label text="Liburuak bilatu" BorderPane.alignment="TOP_LEFT" />
    </top>
@@ -55,8 +55,13 @@
                   <Insets />
                </GridPane.margin>
             </HBox>
-            <Slider fx:id="urteaSlider" max="2000.0" min="1900.0" showTickLabels="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
             <CheckBox fx:id="eskuragarriCHB" mnemonicParsing="false" text="Eskuragarri daudenak" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+               <children>
+                  <Slider fx:id="urteaSlider" max="2000.0" min="1900.0" />
+                  <Label fx:id="urteaLabel" text="2000" />
+               </children>
+            </HBox>
          </children>
          <BorderPane.margin>
             <Insets bottom="25.0" top="25.0" />
