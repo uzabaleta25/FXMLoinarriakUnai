@@ -1,12 +1,7 @@
 package eus.liburutegia.controller;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.RadioButton;
-import javafx.scene.control.Slider;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 
 public class BilaketaController {
 
@@ -20,7 +15,7 @@ public class BilaketaController {
     private ToggleGroup formatuaGroup;
 
     @FXML
-    private ComboBox<?> guztiakCB;
+    private ComboBox<String> guztiakCB;
 
     @FXML
     private RadioButton papereanRB;
@@ -35,11 +30,14 @@ public class BilaketaController {
     private Label urteaLabel;
 
     @FXML
+    private Label mezuaLabel;
+
+    @FXML
     private void initialize() {
         guztiakCB.getItems().addAll("Guztiak", "Eleberria", "Poesia", "Saiakera", "Komikia");
         guztiakCB.setValue("Guztiak");
 
-        urteaLabel.setText(String.valueOf(int) urteaSlider.getValue);
+        urteaLabel.setText(String.valueOf((int) urteaSlider.getValue()));
 
         urteaSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
             urteaLabel.setText(String.valueOf(newVal.intValue()));

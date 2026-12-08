@@ -18,7 +18,7 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="422.0" prefWidth="526.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eus.liburutegia.controller.BilaketaController">
    <top>
-      <Label text="Liburuak bilatu" BorderPane.alignment="TOP_LEFT" />
+      <Label styleClass="izenburua" text="Liburuak bilatu" BorderPane.alignment="TOP_LEFT" />
    </top>
    <padding>
       <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
@@ -41,7 +41,7 @@
             <Label prefHeight="18.0" prefWidth="56.0" text="Generoa:" GridPane.rowIndex="1" />
             <Label text="Urtea (gutxienez):" GridPane.rowIndex="2" />
             <Label text="Formatua:" GridPane.rowIndex="3" />
-            <TextField fx:id="testuaField" GridPane.columnIndex="1" />
+            <TextField fx:id="testuaField" onAction="#bilatu" GridPane.columnIndex="1" />
             <ComboBox fx:id="guztiakCB" prefWidth="150.0" promptText="Guztiak" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <HBox alignment="CENTER_LEFT" prefHeight="38.0" prefWidth="214.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
                <children>
@@ -69,12 +69,12 @@
       </GridPane>
    </center>
    <bottom>
-      <VBox prefHeight="111.0" prefWidth="455.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="111.0" prefWidth="455.0" stylesheets="@estiloa.css" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER_RIGHT" prefHeight="43.0" prefWidth="496.0" spacing="10.0">
                <children>
                   <Button mnemonicParsing="false" text="Garbitu" />
-                  <Button mnemonicParsing="false" onAction="#bilatu" text="Bilatu" />
+                  <Button mnemonicParsing="false" onAction="#bilatu" styleClass="botoi-nagusia" text="Bilatu" />
                </children>
             </HBox>
             <Label text="Bilatzen: &quot;...&quot; | Eleberria | 2000-tik ... " />
