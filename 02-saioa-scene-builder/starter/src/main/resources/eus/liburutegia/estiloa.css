@@ -1,0 +1,32 @@
+/* Atzeko kolorea leiho osoarentzat */
+.root {
+    -fx-background-color: #f4f6f9;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Izenburu handiagoa ("Liburuak bilatu") */
+.izenburua {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+/* "Bilatu" botoi nabarmendua (styleClass bidez) */
+.botoi-nagusia {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+/* 5. Hobekuntza: Sagua "Bilatu" botoiaren gainean dagoenean */
+.botoi-nagusia:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+/* Beheko emaitza-mezuaren kolorea (#fx:id bidez) */
+#mezuaLabel {
+    -fx-text-fill: #0f766e;
+    -fx-font-weight: bold;
+}
