@@ -36,10 +36,6 @@ public class LiburuFormView {
 
         root.add(gordeButton, 1, 3);
         root.add(mezuaLabel, 0, 4, 2, 1);   // zutabea, errenkada, colspan, rowspan
-
-        gordeButton.setOnAction(e -> mezuaLabel.setText(
-                "Gordeta: " + izenburuaField.getText()
-                + " (" + egileaField.getText() + ", " + urteaField.getText() + ")"));
     }
 
     public Parent getRoot() {

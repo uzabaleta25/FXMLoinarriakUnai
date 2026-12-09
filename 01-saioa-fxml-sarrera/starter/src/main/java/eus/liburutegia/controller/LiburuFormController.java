@@ -17,9 +17,12 @@ public class LiburuFormController {
 
     @FXML
     private void gorde(){
-        String izenburua = izenburuaField.getText();
-        String egilea = egileaField.getText();
-        String urtea = urteaField.getText();
+        String urtea = urteaField.getText().trim();
+        if (!urtea.matches("\\d{1,4}")){
+            mezuaLabel.setText("Errorea: urteak zenbakia izan behar du.");
+            return;
+        }
+        mezuaLabel.setText("Gordeta: " + izenburuaField.getText() + "(" + egileaField.getText() + ", " + urtea + ")");
     }
 
 
