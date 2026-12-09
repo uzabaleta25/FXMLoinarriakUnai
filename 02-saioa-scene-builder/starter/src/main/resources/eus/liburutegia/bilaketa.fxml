@@ -73,11 +73,11 @@
          <children>
             <HBox alignment="CENTER_RIGHT" prefHeight="43.0" prefWidth="496.0" spacing="10.0">
                <children>
-                  <Button mnemonicParsing="false" text="Garbitu" />
+                  <Button mnemonicParsing="false" text="Garbitu" onAction="#garbitu" />
                   <Button mnemonicParsing="false" onAction="#bilatu" styleClass="botoi-nagusia" text="Bilatu" />
                </children>
             </HBox>
-            <Label text="Bilatzen: &quot;...&quot; | Eleberria | 2000-tik ... " />
+            <Label fx:id="mezuaLabel" text="Bilatzen: &quot;...&quot; | Eleberria | 2000-tik ... " />
          </children>
       </VBox>
    </bottom>

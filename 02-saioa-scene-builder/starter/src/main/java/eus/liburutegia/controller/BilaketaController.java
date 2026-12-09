@@ -65,7 +65,12 @@ public class BilaketaController {
 
     @FXML
     private void garbitu() {
-
+        testuaField.clear();
+        guztiakCB.setValue("Guztiak");
+        urteaSlider.setValue(2000);
+        papereanRB.setSelected(true);
+        eskuragarriCHB.setSelected(false);
+        mezuaLabel.setText("");
     }
 }
 
