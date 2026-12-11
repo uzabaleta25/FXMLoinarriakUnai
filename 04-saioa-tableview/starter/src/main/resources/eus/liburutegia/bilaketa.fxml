@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="eus.liburutegia.controller.BilaketaController"
+            prefWidth="520">
+
+    <stylesheets>
+        <URL value="@estiloa.css"/>
+    </stylesheets>
+
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <!-- GOIAN: izenburua -->
+    <top>
+        <Label text="Liburuak bilatu" styleClass="izenburua">
+            <BorderPane.margin><Insets bottom="15"/></BorderPane.margin>
+        </Label>
+    </top>
+
+    <!-- ERDIAN: bilaketa-irizpideak -->
+    <center>
+        <GridPane hgap="10" vgap="12">
+            <Label text="Testua:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="testuaField" promptText="Izenburua edo egilea"
+                       onAction="#bilatu"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Generoa:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="generoaCombo" prefWidth="200"
+                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Urtea (gutxienez):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                <Slider fx:id="urteaSlider" min="1900" max="2025" value="2000"
+                        majorTickUnit="25" showTickLabels="true" prefWidth="250"/>
+                <Label fx:id="urteaLabel"/>
+            </HBox>
+
+            <Label text="Formatua:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <HBox spacing="15" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                <RadioButton text="Paperean" selected="true">
+                    <toggleGroup>
+                        <ToggleGroup fx:id="formatuaGroup"/>
+                    </toggleGroup>
+                </RadioButton>
+                <RadioButton text="Digitala" toggleGroup="$formatuaGroup"/>
+            </HBox>
+
+            <CheckBox fx:id="eskuragarriCheck" text="Eskuragarri daudenak bakarrik"
+                      GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+    </center>
+
+    <!-- BEHEAN: botoiak eta mezua -->
+    <bottom>
+        <VBox spacing="10">
+            <BorderPane.margin><Insets top="20"/></BorderPane.margin>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Liburu berria" onAction="#liburuBerria"/>
+                <Button text="Garbitu" onAction="#garbitu"/>
+                <Button text="Bilatu" onAction="#bilatu" styleClass="nagusia"/>
+            </HBox>
+            <Label fx:id="mezuaLabel" wrapText="true"/>
+        </VBox>
+    </bottom>
+</BorderPane>

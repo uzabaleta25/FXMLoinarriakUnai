@@ -1,0 +1,8 @@
+# Konexioaren datuak.
+# 1. Kopiatu fitxategi hau karpeta berean, izen honekin: konexioa.properties
+# 2. Jarri zure MySQLren erabiltzailea eta pasahitza.
+# konexioa.properties ez da GitHubera igotzen (.gitignore). Fitxategi hau (.adibidea) bai: ez jarri hemen benetako pasahitzik.
+
+url=jdbc:mysql://localhost:3306/liburutegia
+erabiltzailea=root
+pasahitza=ZURE_PASAHITZA

@@ -1,0 +1,33 @@
+/* Eszenaren erro-nodoak "root" klasea du automatikoki */
+.root {
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f8;
+}
+
+/* Klase propioa: FXMLan styleClass="izenburua" */
+.izenburua {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Osagai mota: botoi guztiak */
+.button {
+    -fx-cursor: hand;
+}
+
+/* Klase propioa: botoi nagusia */
+.nagusia {
+    -fx-background-color: #2b6cb0;
+    -fx-text-fill: white;
+}
+
+/* Sasi-klasea: sagua gainean dagoenean */
+.nagusia:hover {
+    -fx-background-color: #2c5282;
+}
+
+/* Id-a: fx:id="mezuaLabel" */
+#mezuaLabel {
+    -fx-text-fill: #2f855a;
+    -fx-font-style: italic;
+}
