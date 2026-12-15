@@ -15,3 +15,6 @@ target/
 
 # Konexioaren datuak (pasahitza): ez dira igotzen. Bai, ordea, konexioa.properties.adibidea
 konexioa.properties
+
+# Claude-ren prototipoak (erabakiak hartzeko probak)
+prototipoak/

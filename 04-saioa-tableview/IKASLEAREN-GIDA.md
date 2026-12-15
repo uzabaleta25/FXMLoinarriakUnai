@@ -1,6 +1,6 @@
 # 4. saioa: TableView eta DAOa
 
-Gaurko helburua: datu-baseko datuak taula batean erakustea. Datuak DAO batek ematen ditu (MySQL); kontrolatzaileak DAOari deitzen dio, eta emaitza `TableView` batean jartzen du.
+Gaurko helburua: datu-baseko datuak pantailako taula batean (`TableView`) erakustea. Datuak DAO batek ematen ditu (MySQL); kontrolatzaileak DAOari deitzen dio, eta emaitza `TableView` batean jartzen du.
 
 ## 1. Lehen / orain
 
@@ -11,7 +11,7 @@ Gaurko helburua: datu-baseko datuak taula batean erakustea. Datuak DAO batek ema
 mezuaLabel.setText("Bilatzen: \"" + testuaField.getText() + "\" | " + generoaCombo.getValue() + ...);
 ```
 
-Orain, irizpideak DAOari pasatzen zaizkio, eta DAOak itzultzen dituen liburuak taula batean agertzen dira:
+Orain, irizpideak DAOari pasatzen zaizkio, eta DAOak itzultzen dituen liburuak `TableView`-an agertzen dira:
 
 ```java
 // ORAIN: DAOari deitu eta emaitza taulan jarri
@@ -22,11 +22,16 @@ liburuakTaula.getItems().setAll(emaitzak);
 Datuen bidea:
 
 ```
-MySQL   →   DAOa                →   kontrolatzailea          →   TableView
-            SQLa hemen dago         kontrolen balioak            getItems() zerrenda aldatzean,
-            List<Liburua>           DAOari pasatzen dizkio       taula eguneratzen da
-            itzultzen du
+MySQL  ←→  DAOa             ←→  kontrolatzailea             ←→  Bista (kontrolak + TableView)
+
+           · SQLa hemen dago     · Kontrolen balioak             · Erabiltzaileak gertaera bat sortzen du,
+           · List<Liburua>         DAOari pasatzen dizkio          eta kontrolatzailearen metodo bat
+             itzultzen du        · DAOak itzulitako liburuak       exekutatzen da (adibidez, bilatu())
+                                   TableView-an jartzen ditu     · getItems() zerrenda aldatzean,
+                                                                   TableView-a eguneratzen da
 ```
+
+Kontuz "taula" hitzarekin: gida honetan **datu-baseko taula** (`liburua`, SQL) eta **`TableView`-a** (pantailakoa) bi gauza dira. DAOak datu-baseko taulan idazten eta irakurtzen du; kontrolatzaileak `TableView`-a betetzen du.
 
 ## 2. Konexioaren datuak: pasahitza GitHubetik kanpo
 
@@ -67,17 +72,20 @@ module eus.liburutegia {
 
     exports eus.liburutegia;
 
-    opens eus.liburutegia.controller to javafx.fxml;
+    opens eus.liburutegia.controller to javafx.fxml;      // 1. saiotik
     opens eus.liburutegia.model to javafx.base;           // BERRIA
 }
 ```
 
-| Lerroa | Zergatik | Falta bada |
-|---|---|---|
-| `requires java.sql;` | JDK moduluetan banatuta dago. `java.base` (String, List...) beti dago eskuragarri; JDBC (`Connection`, `PreparedStatement`...) `java.sql` moduluan dago, eta eskatu egin behar da | Konpilazio-errorea: `package java.sql is not visible` |
-| `opens eus.liburutegia.model to javafx.base;` | Taulak `Liburua`-ren getter-ak deitzen ditu, baina ez kodean idatzita: izenetik abiatuta, isla (reflection) bidez. Hori `javafx.base` moduluak egiten du, eta moduluak itxita daude lehenetsiz | Gelaxkak hutsik, eta oharra kontsolan |
+**`opens P to X`**: X moduluak gure P paketeko klaseak erabiltzen ditu, baina ez kodean idatzita: **isla** (reflection) bidez, exekuzioan, testu batetik abiatuta (FXMLa, `property="..."`). Eremu pribatuak barne. 
 
-`opens` bigarrena ez da berria: 1. saiotik dago `opens eus.liburutegia.controller to javafx.fxml;`, arrazoi berberagatik. `FXMLLoader`-ek isla bidez betetzen ditu `@FXML` eremuak.
+| Lerroa | Nork nori | Zertarako | Falta bada |
+|---|---|---|---|
+| `requires java.sql;` | DAOak → `java.sql` | `Connection`, `PreparedStatement`, `ResultSet`... erabiltzeko. JDK moduluetan banatuta dago, eta `java.base` (String, List...) bakarrik dago beti eskuragarri | Konpilazio-errorea: `package java.sql is not visible` |
+| `opens eus.liburutegia.controller to javafx.fxml;` | `FXMLLoader` → gure kontrolatzaileak | FXMLeko `fx:id`-ekin `@FXML` eremu pribatuak betetzeko, eta `#bilatu` bezalako metodoak deitzeko | Errorea FXMLa kargatzean |
+| `opens eus.liburutegia.model to javafx.base;` | `PropertyValueFactory` → `Liburua` | `property="izenburua"` testutik abiatuta `getIzenburua()` deitzeko | Gelaxkak hutsik, eta oharrak kontsolan |
+
+`dao` paketeak ez du `opens`-ik behar: `java.sql`-k ez daki gure DAOa existitzen denik. Norantza alderantzizkoa da: gure DAOak erabiltzen du `java.sql` (horregatik, `requires`).
 
 Driver-ak ez du lerrorik behar: `DriverManager`-ek bere kabuz aurkitzen du, URLaren hasieraren arabera (`jdbc:mysql:`).
 
@@ -89,15 +97,29 @@ Modeloa: getter arruntak dituen klase bat.
 
 ```java
 public class Ikaslea {
+    private int id;              // datu-baseak ematen du (ez da taulan erakusten)
     private String izena;
     private String abizena;
     private String taldea;
 
     public Ikaslea(String izena, String abizena, String taldea) { ... }
 
+    public int getId() { return id; }
     public String getIzena() { return izena; }
     public String getAbizena() { return abizena; }
     public String getTaldea() { return taldea; }
+}
+```
+
+DAOa (metodoen sinadurak):
+
+```java
+public class IkasleaDAO {
+    public List<Ikaslea> getAll()                 // ikasle guztiak
+    public List<Ikaslea> bilatu(String taldea)    // talde bateko ikasleak
+    public void gehitu(Ikaslea ikaslea)           // ikasle berri bat gorde
+    public void eguneratu(Ikaslea ikaslea)        // lehendik dagoen ikasle bat aldatu
+    public void ezabatu(int id)                   // ikasle bat ezabatu, bere id-aren arabera
 }
 ```
 
@@ -159,7 +181,7 @@ Xehetasun gehiago:
 
 ## 5. ObservableList: taula eta zerrenda
 
-`getItems()`-ek taularen zerrenda itzultzen du, eta zerrenda hori `ObservableList` bat da: zerrenda arrunt bat, baina aldatzen denean abisatu egiten du. Taulak zerrenda hori "behatzen" du: zerrenda aldatzean, taula bere kabuz eguneratzen da. Ez dago `refresh()`-ik deitu beharrik.
+`getItems()`-ek taularen zerrenda itzultzen du, eta zerrenda hori `ObservableList` bat da: zerrenda arrunt bat, baina aldatzen denean bere entzuleei abisatzen die. `TableView`-a zerrenda horren entzulea da: zerrenda aldatzean, abisua jasotzen du eta bere kabuz eguneratzen da. Ez dago `refresh()`-ik deitu beharrik. (2. saioko Slider-aren `addListener`-en ideia bera da.)
 
 | Kodea | Taulan |
 |---|---|
@@ -232,8 +254,13 @@ if (baieztapena.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
 `orElse(ButtonType.CANCEL)`: leihoa X-arekin ixten bada, "Utzi" balitz bezala.
 
 **Errenkada bat kendu.** Taula zerrendari begira dagoenez (5. atala), nahikoa da objektua `getItems()`-etik kentzea.
+```java
+ikasleakTaula.getItems().remove(ikaslea);
+```
 
-**Formulario bera sortzeko eta aldatzeko.** Formularioak atributu bat izan dezake, editatzen ari den objektuarekin: `null` bada, objektu berria da (`gehitu`); bestela, lehendik dagoena (`eguneratu`). Objektua 3. saioko ereduarekin pasatzen da: `aldatu()`-k itzultzen duen kontrolatzaileari setter bat deituz.
+**Formulario bera sortzeko eta aldatzeko.** Formularioaren kontrolatzaileak atributu bat du, editatzen ari den objektuarekin (`editatzekoIkaslea`).
+- "Berria" botoiarekin irekitzean, `null` da. Gorde sakatzean, `gehitu()`.
+- "Aldatu" botoiarekin irekitzean, pantaila batek besteari pasatu beharko dio editatzeko objektua, kontrolatzaileako setter baten bidez. Formularioko datuak beteko dira honela jasotako objektuarekin, eta amaitzean `eguneratu()` exekutatuko da.  
 
 ## 8. Botoien kokapena: hurbiltasuna
 
@@ -281,7 +308,7 @@ Ekintza suntsitzaileak (Ezabatu) ekintza arruntetatik urrun: ondoan badaude, err
 | `Access denied for user 'root'@'localhost'` | Pasahitza edo erabiltzailea okerrak dira `konexioa.properties`-en |
 | `Communications link failure` | MySQL ez dago martxan, edo ataka (3306) ez da zuzena |
 | `Unknown database 'liburutegia'` | `liburutegia.sql` ez da exekutatu |
-| Taula hutsik (placeholder-a), datuak egon arren | `setAll()` ez da deitu, edo bilaketa-irizpideek ez dute ezer aurkitzen (adibidez, urtea altuegia) |
+| `TableView` hutsik (placeholder-a), datuak egon arren | `setAll()` ez da deitu, edo bilaketa-irizpideek ez dute ezer aurkitzen (adibidez, urtea altuegia) |
 | `NullPointerException` taulan | `fx:id`-a ez dator bat kontrolatzaileko eremuaren izenarekin |
-| Datu-basetik ezabatu da, baina taulan jarraitzen du | Ez da `getItems()` zerrenda aldatu (`remove`) edo berriz kargatu |
+| Datu-basetik ezabatu da, baina `TableView`-an jarraitzen du | Ez da `getItems()` zerrenda aldatu (`remove`) edo berriz kargatu |
 | `konexioa.properties` GitHuben agertzen da | `.gitignore`-ko lerroa geroago gehitu zen. Ikus 2. atala (`git rm --cached`) |
