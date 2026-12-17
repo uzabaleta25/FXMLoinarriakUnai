@@ -71,6 +71,7 @@
         <VBox spacing="10">
             <BorderPane.margin><Insets top="20"/></BorderPane.margin>
             <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Liburu berria" onAction="#liburuBerria"/>
                 <Button text="Garbitu" onAction="#garbitu"/>
                 <Button text="Bilatu" onAction="#bilatu" styleClass="nagusia"/>
             </HBox>

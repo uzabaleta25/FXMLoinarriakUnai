@@ -8,6 +8,8 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import eus.liburutegia.Pantaila;
+import eus.liburutegia.SceneManager;
 
 public class BilaketaController {
 
@@ -56,4 +58,14 @@ public class BilaketaController {
         eskuragarriCheck.setSelected(false);
         mezuaLabel.setText("");
     }
+    /** "Liburu berria" botoia: formulario-pantailara joan. */
+    @FXML
+    private void liburuBerria() {
+        SceneManager.aldatu(Pantaila.LIBURU_FORM);
+    }
+
+    public void erakutsiMezua(String mezua) {
+        mezuaLabel.setText(mezua);
+    }
 }
+

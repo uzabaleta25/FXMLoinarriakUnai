@@ -5,6 +5,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+
 
 <GridPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
           fx:controller="eus.liburutegia.controller.LiburuFormController"
@@ -21,7 +23,10 @@
     <Label text="Urtea:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
     <TextField fx:id="urteaField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-    <Button text="Gorde" onAction="#gorde" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    <HBox spacing = "10" GridPane.rowIndex="3" GridPane.columnIndex="1">
+        <Button text="Gorde" onAction="#gorde"/>
+        <Button text="Atzera" onAction="#atzera"/>
+    </HBox>
 
     <Label fx:id="mezuaLabel" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
 </GridPane>

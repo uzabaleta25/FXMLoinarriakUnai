@@ -3,6 +3,8 @@ package eus.liburutegia.controller;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import eus.liburutegia.Pantaila;
+import eus.liburutegia.SceneManager;
 
 public class LiburuFormController {
 
@@ -26,7 +28,14 @@ public class LiburuFormController {
             mezuaLabel.setText("Errorea: urteak zenbakia izan behar du.");
             return;
         }
-        mezuaLabel.setText("Gordeta: " + izenburuaField.getText()
-                + " (" + egileaField.getText() + ", " + urtea + ")");
+        String mezua = "Gordeta: " + izenburuaField.getText()
+                + " (" + egileaField.getText() + ", " + urtea + ")";
+        BilaketaController controller = SceneManager.aldatu(Pantaila.BILAKETA);
+        controller.erakutsiMezua(mezua);
+    }
+    // FXMLan: onAction="#atzera"
+    @FXML
+    private void atzera() {
+        SceneManager.aldatu(Pantaila.BILAKETA);
     }
 }
